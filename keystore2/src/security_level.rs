@@ -126,6 +126,7 @@ fn is_attestation_unavailable(e: &anyhow::Error) -> bool {
             *code == ErrorCode(-10003)
                 || *code == ErrorCode::ATTESTATION_KEYS_NOT_PROVISIONED
                 || *code == ErrorCode::ATTESTATION_IDS_NOT_PROVISIONED
+                || *code == ErrorCode::CANNOT_ATTEST_IDS
                 || *code == ErrorCode::SECURE_HW_COMMUNICATION_FAILED
         }
         _ => false,

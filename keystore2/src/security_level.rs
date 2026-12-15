@@ -974,6 +974,12 @@ impl KeystoreSecurityLevel {
         }
         .context(ks_err!())?;
 
+        let creation_result = if !creation_result.certificateChain.is_empty() {
+            self.maybe_post_process_attestation_chain(creation_result)
+        } else {
+            creation_result
+        };
+
         let user = caller_uid.owning_user();
         self.store_new_key(key, creation_result, user, Some(flags)).context(ks_err!())
     }
@@ -1034,6 +1040,12 @@ impl KeystoreSecurityLevel {
             km_dev.importKey(&params, format, key_data, None /* attestKey */)
         })
         .context(ks_err!("Trying to call importKey"))?;
+
+        let creation_result = if !creation_result.certificateChain.is_empty() {
+            self.maybe_post_process_attestation_chain(creation_result)
+        } else {
+            creation_result
+        };
 
         let user = caller_uid.owning_user();
         self.store_new_key(key, creation_result, user, Some(flags)).context(ks_err!())
